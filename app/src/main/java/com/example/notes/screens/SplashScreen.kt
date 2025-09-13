@@ -1,0 +1,54 @@
+package com.example.notes.screens
+
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+//import androidx.compose.foundation.layout.FlowRowScopeInstance.align
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Scaffold
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import androidx.navigation.NavHostController
+import com.example.notes.Navigation.NoteNavigationItem
+import com.example.notes.R
+import com.example.notes.ui.theme.cBlack
+import kotlinx.coroutines.delay
+
+//@Preview
+@Composable
+fun SplashScreen(navHostController: NavHostController) {
+    Scaffold (
+        containerColor = cBlack,
+        modifier = Modifier.fillMaxSize(),
+    ) { innerPadding ->
+        Box(
+            modifier = Modifier
+                .padding(innerPadding)
+                .fillMaxSize()
+                .background(color = cBlack)
+        ) {
+            Image(
+                painterResource(id = R.drawable.logo),
+                contentDescription = "logo",
+                modifier = Modifier
+                    .size(150.dp)
+                    .align(Alignment.Center)
+            )
+        }
+    }
+    LaunchedEffect(Unit) {
+        delay(2500)
+        navHostController.navigate(NoteNavigationItem.HomeScreen.route) {
+            popUpTo(NoteNavigationItem.SplashScreen.route) {
+                inclusive = true
+            }
+        }
+    }
+}
